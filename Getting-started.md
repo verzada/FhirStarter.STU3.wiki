@@ -28,7 +28,7 @@ Basicly ninject expects to find classes which uses IFhirService and adds them to
 
 When you create your own new service, you'll find it rather empty
 
-`
+```
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
@@ -39,7 +39,7 @@ using Spark.Engine.Core;
 
 namespace FhirStarter.Inferno.Services
 {
-    public class EmptyExample:IFhirService
+    public class ResourceService:IFhirService
     {
         public List<string> GetSupportedResources()
         {
@@ -87,4 +87,4 @@ namespace FhirStarter.Inferno.Services
         }
     }
 }
-`
+```
