@@ -5,8 +5,8 @@ Before I start explaining how you create a FHIR web service, you need to know ab
  
 |Name of the library | Explaination |
 |--------------------|--------------|
-|**FhirStarter.Bonfire**| The Bonfire project is the main library. It is the core library which 99% of the logic lies in.|
-|**FhirStarter.Flare** | The Flare project contains only the global.asax and global.asax.cs file plus a xslt to render results to html. |
+|**FhirStarter.Bonfire.STU3**| The Bonfire project is the main library. It is the core library which 99% of the logic lies in.|
+|**FhirStarter.Flare.STU3** | The Flare project contains only the global.asax and global.asax.cs file plus a xslt to render results to html. |
 |**Spark.Engine**| The Spark.Engine code was originally in FhirStarter.Bonfire, but is now a separated library. |
 |**FhirStarter.Inferno** | The Inferno project runs the FHIR service. This service references the Bonfire and Flare project directly for debugging purposes |
 |**Fhirstarter.Inferno.Template** | The Inferno.Template project references the nuget packages from nuget.org, and can be used as a starting project for new FHIR projects since all the basic necessities are present in the template project.|
@@ -112,6 +112,22 @@ namespace FhirStarter.Inferno.Services
  }
 ```
 
-
 These methods requires at least one reference to a FHIR Resource so the FHIRController can identify the service which the request is directed to. The recommmended approach is to return nameof(<ResourceName>) unless you are creating an CustomQuery search.
 
+## CapabilityStatement - todo - undergoing changes
+
+### SearchParameters
+
+### GetOperationDefinition
+
+# CRUD 
+
+### Create
+
+### Read
+
+### Update
+
+### Delete
+
+# Lacking interfaces
