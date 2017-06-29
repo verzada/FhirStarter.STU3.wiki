@@ -12,7 +12,7 @@ Before I start explaining how you create a FHIR web service, you need to know ab
 |**Fhirstarter.Inferno.Template** | The Inferno.Template project references the nuget packages from nuget.org, and can be used as a starting project for new FHIR projects since all the basic necessities are present in the template project.|
 
 
-A FhirStarter service is based on the [IFhirService](https://github.com/verzada/FhirStarter/blob/master/src/FHIRStarter.Bonfire.STU3/Interface/IFhirService.cs) interface. It contains all the necessary methods which the [FhirController](https://github.com/verzada/FhirStarter/blob/master/src/FHIRStarter.Bonfire.STU3/Controllers/FhirController.cs) needs to access when receiving a request.
+A FhirStarter service is based on the [IFhirService](https://github.com/verzada/FhirStarter.STU3/blob/master/src/FhirStarter.Bonfire.STU3/Interface/IFhirService.cs) interface. It contains all the necessary methods which the [FhirController](https://github.com/verzada/FhirStarter.STU3/blob/master/src/FhirStarter.Flare.STU3/Controllers/FhirController.cs) needs to access when receiving a request.
 
 The FhirController is using ninject to create instances of IFhirServices, so you can have as many services as you want, but the resource in each service must be unique. So you can't for example have two Patient services in the same Inferno project. 
 
