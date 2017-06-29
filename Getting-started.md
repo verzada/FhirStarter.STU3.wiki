@@ -28,7 +28,7 @@ Basicly ninject expects to find classes which uses IFhirService and adds them to
 
 When you create your own new service, you'll find it rather empty
 
-```
+```C#
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
@@ -89,13 +89,29 @@ namespace FhirStarter.Inferno.Services
 }
 ```
 
-## GetSupportedResources
+## GetSupportedResources and GetServiceResourceReference
 
 ```C#
  public List<string> GetSupportedResources()
-        {
-            throw new NotImplementedException();
-        }
+ {
+   return new List<string> {nameof(<ResourceName>)};
+ }
 ```
 
-This method requires at least one reference to a FHIR Resource. The recommmended approach is to return 
+```C#
+ public string GetServiceResourceReference()
+ {
+   return nameof(<ResourceName>);
+ }
+```
+
+```C#
+ public string GetServiceResourceReference()
+ {
+   return "<customSearchName>";
+ }
+```
+
+
+These methods requires at least one reference to a FHIR Resource so the FHIRController can identify the service which the request is directed to. The recommmended approach is to return nameof(<ResourceName>) unless you are creating an CustomQuery search.
+
