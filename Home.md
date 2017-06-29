@@ -6,8 +6,6 @@ This wiki intends on helping on your way to create your first FhirStarter projec
 
 The FhirStarter intends on solving the matter of integrating several datasources to one or more FHIR service(s). The FhirStarter is very basic, however it enables the developer to get a FHIR service up and running in a short amount of time. There is no validation of the requests or responses, this is something that can be implemented in the service itself.
 
-Note that **FhirStarter is based on STU3**
-
 ### Some assumptions
 
 * You have Visual Studio 2015++
