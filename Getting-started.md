@@ -88,3 +88,14 @@ namespace FhirStarter.Inferno.Services
     }
 }
 ```
+
+## GetSupportedResources
+
+```C#
+ public List<string> GetSupportedResources()
+        {
+            throw new NotImplementedException();
+        }
+```
+
+This method requires at least one reference to a FHIR Resource. The recommmended approach is to return 
