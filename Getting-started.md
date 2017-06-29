@@ -20,3 +20,69 @@ The FhirController is using ninject to create instances of IFhirServices, so you
 Since most of the logic to handle FHIR is in the Bonfire project, the only thing needed to get things running is to copy the FhirStarter.Inferno.Template project and put it in your FHIR solution. This way you also ensure you get the updated nuget packages which are accessible through nuget.org
 
 It is preferable to change the Inferno.Template project (assembly and all) to something more easily associative with what the service is supposed to do. For example, PatientRegistry if the Inferno service is just getting patients from a registry. 
+
+## Understanding the IFhirService interface
+
+The service is a simple example of how the code can work.
+Basicly ninject expects to find classes which uses IFhirService and adds them to a pool of available services which can be accessed through http://<domain/fhir/<Resource> 
+
+When you create your own new service, you'll find it rather empty
+
+`using System;`
+`using System.Collections.Generic;`
+`using System.Net.Http;`
+`using FhirStarter.Bonfire.STU3.Interface;`
+`using Hl7.Fhir.Model;`
+`using Hl7.Fhir.Rest;`
+`using Spark.Engine.Core;`
+
+`namespace FhirStarter.Inferno.Services`
+`{`
+    `public class EmptyExample:IFhirService`
+    `{`
+        `public List<string> GetSupportedResources()`
+        `{`
+            `throw new NotImplementedException();`
+        `}`
+
+        `public string GetServiceResourceReference()`
+        `{`
+            `throw new NotImplementedException();`
+        `}`
+
+        `public List<ModelInfo.SearchParamDefinition> SearchParameters()`
+        `{`
+            `throw new NotImplementedException();`
+        `}`
+
+        `public OperationDefinition GetOperationDefinition()`
+        `{`
+            `throw new NotImplementedException();`
+        `}`
+
+        `public HttpResponseMessage Create(IKey key, Resource resource)`
+        `{`
+            `throw new NotImplementedException();`
+        `}`
+
+        `public Base Read(SearchParams searchParams)`
+        `{`
+            `throw new NotImplementedException();`
+        `}`
+
+        `public Base Read(string id)`
+        `{`
+            `throw new NotImplementedException();`
+        `}`
+
+        `public HttpResponseMessage Update(IKey key, Resource resource)`
+        `{`
+            `throw new NotImplementedException();`
+        `}`
+
+        `public HttpResponseMessage Delete(IKey key)`
+        `{`
+            `throw new NotImplementedException();`
+        `}`
+    `}`
+`}`
