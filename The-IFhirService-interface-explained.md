@@ -3,9 +3,9 @@ The [IFhirService](https://github.com/verzada/FhirStarter.STU3/blob/master/src/F
 We'll add the methods if there are any requests for it though.
 
 ## FhirController
-The [FhirController](https://github.com/verzada/FhirStarter.STU3/blob/master/src/FhirStarter.Flare.STU3/Controllers/FhirController.cs) is initiated by [Ninject](http://www.ninject.org/). The FhirController handles all incoming traffic and figures out which available services are being accessed. For a service to available for the FhirController, the service has to implement the IFhirService interface.
+The [FhirController](https://github.com/verzada/FhirStarter.STU3/blob/master/src/FhirStarter.Flare.STU3/Controllers/FhirController.cs) is initiated by [Ninject](http://www.ninject.org/). The FhirController handles all incoming traffic and figures out which available services are being accessed. For a service to available for the FhirController, the service has to implement the  [IFhirService](https://github.com/verzada/FhirStarter.STU3/blob/master/src/FhirStarter.Bonfire.STU3/Interface/IFhirService.cs) interface.
 
-## The [IFhirService](https://github.com/verzada/FhirStarter.STU3/blob/master/src/FhirStarter.Bonfire.STU3/Interface/IFhirService.cs) explained
+## The [IFhirService](https://github.com/verzada/FhirStarter.STU3/blob/master/src/FhirStarter.Bonfire.STU3/Interface/IFhirService.cs) interface explained
 
     
     public interface IFhirService
