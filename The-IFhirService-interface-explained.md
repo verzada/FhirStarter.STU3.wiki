@@ -2,21 +2,64 @@ The [IFhirService](https://github.com/verzada/FhirStarter.STU3/blob/master/src/F
 
 We'll add the methods if there are any requests for it though.
 
-`public interface IFhirService`
-`{`
-   `// The name of the Resource you can query (earlier called GetAlias)`
-   `string GetServiceResourceReference();`
+## FhirController
+The [FhirController](https://github.com/verzada/FhirStarter.STU3/blob/master/src/FhirStarter.Flare.STU3/Controllers/FhirController.cs) is initiated by [Ninject](http://www.ninject.org/). The FhirController handles all incoming traffic and figures out which available services are being accessed. For a service to available for the FhirController, the service has to implement the IFhirService interface.
 
-   `CapabilityStatement.RestComponent GetRestDefinition();`
+## The [IFhirService](https://github.com/verzada/FhirStarter.STU3/blob/master/src/FhirStarter.Bonfire.STU3/Interface/IFhirService.cs) explained
 
-   `OperationDefinition GetOperationDefinition();`
+    
+    public interface IFhirService
+    {
+        // The name of the Resource you can query (earlier called GetAlias)
+        string GetServiceResourceReference();
 
-  `// CRUD`
-  `HttpResponseMessage Create(IKey key, Resource resource);`
-  `Base Read(SearchParams searchParams);`
-  `Base Read(string id);`
-  `HttpResponseMessage Update(IKey key, Resource resource);`
-  `HttpResponseMessage Delete(IKey key);`
+        CapabilityStatement.RestComponent GetRestDefinition();
 
-  `HttpResponseMessage Patch(IKey key, Resource resource);`
-`}`
+        OperationDefinition GetOperationDefinition();
+
+        // CRUD
+        HttpResponseMessage Create(IKey key, Resource resource);
+        Base Read(SearchParams searchParams);
+        Base Read(string id);
+        HttpResponseMessage Update(IKey key, Resource resource);
+        HttpResponseMessage Delete(IKey key);
+
+        HttpResponseMessage Patch(IKey key, Resource resource);
+    }
+
+### GetServiceResourceReference
+Is used to define the [FHIR Resource](https://www.hl7.org/fhir/resourcelist.html) exposed in the service. There can only be one FHIR resource per service (see [our example of a FHIR service](https://github.com/verzada/FhirStarter.STU3/blob/master/src/FHIRStarter.Inferno.Template/Services/ExamplePatientService.cs), but many services in the same Inferno project. 
+
+If you have a service which represents a custom query, you can add the name of the custom query service instead of a service. In order to query the service, you'll need to use the path /fhir?_query=<customQueryService>&param1=..&param2=... if you are querying directly. If you are using the FHIR client (from the STU3 api), you'll have to add the name to the Query attribute when you're adding SearchParams.
+
+    var searchParams = new SearchParams();
+    searchParams.Add("name", "Danser");
+    searchParams.Query = "<nameOfCustomService>";
+    var result = client.Search(searchParams);
+
+Note the above code is from DSTU2, but you get the idea.
+
+### GetRestDefinition
+To make it easier for your consumers of the FHIR service to understand how to query the service, you should create a [CapabilityStatement description](https://www.hl7.org/fhir/capabilitystatement.html)(Earlier know as Conformance).
+
+### GetOperationDefinition
+If you have operations, typically used when you have a custom query search, you add a [OperationDefinition](https://www.hl7.org/fhir/operationdefinition.html). The OperationDefintions is linked in the metadata of the FHIR service. The links should be valid by default and not give an error.
+
+
+### CRUD - Create Read Update Delete
+
+#### Create 
+The method receives a key and a FHIR resource. The key can be used to identify the resource your backend, however you can have identifiers in the resource as well which can make the key dispensable. But there are cases where the identifier in the resource does not correspond with the backend.
+
+#### Read
+There are two Read methods, one which takes a identifier, the other reads the FHIR query. The identifier can be anything as long as it is valid in your service and backend.
+
+#### Update
+The update method is similar to the Create method, however instead of adding a new resource the update method will let you handle updates of a given resource. 
+
+#### Delete
+Here you have only one parameter and that's the identifier of your FHIR resource.
+
+
+#### Key
+The key is handled by the [ServiceHandler](https://github.com/verzada/FhirStarter.STU3/blob/master/src/FhirStarter.Bonfire.STU3/Service/ServiceHandler.cs)
