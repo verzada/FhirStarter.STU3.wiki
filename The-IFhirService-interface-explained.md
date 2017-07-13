@@ -60,6 +60,8 @@ The update method is similar to the Create method, however instead of adding a n
 #### Delete
 Here you have only one parameter and that's the identifier of your FHIR resource.
 
+#### Patch
+Unlike Update, Patch will let you update part of a resource instead of the whole resource. F.ex if you want to update a field.
 
 #### Key
 The key is handled by the [ServiceHandler](https://github.com/verzada/FhirStarter.STU3/blob/master/src/FhirStarter.Bonfire.STU3/Service/ServiceHandler.cs)
