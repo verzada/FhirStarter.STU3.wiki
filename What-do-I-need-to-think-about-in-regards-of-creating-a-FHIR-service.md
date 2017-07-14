@@ -20,3 +20,5 @@ We try to avoid making breaking changes in the code for each iteration of the (D
 We use the FhirStarter.Inferno and FhirStarter.Inferno.Template as a testing ground to make sure our changes does not break existing projects using FhirStarter. If the FhirStarter.Inferno does not work, then we can't publish new nuget packages. If the nuget packages are released and they don't work in the FhirStarter.Inferno.Template project, most likely there's some configuration missing. 
 
 We strive to have the template project as correct and complete as possible to any given time. So if an update causes you problem, you should have a look at the template project to see if you are missing any settings.
+
+We are looking into creating a configSection or JSON setting for FhirStarter which makes it easier to spot FhirStarter settings. The question is whether it should be a loose file which is in the root of the FHIR service instead of a configSection in the web.config.
