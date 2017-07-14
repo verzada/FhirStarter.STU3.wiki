@@ -11,12 +11,15 @@ In the web.config you might have something like this
 
 You have to add 
 
+```XML
       <assemblies>
         <add assembly="System.Runtime, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
       </assemblies>
+```
 
 To the <compilation> element so it looks something like this
 
+```XML
       <system.web>
         <compilation debug="true" targetFramework="4.5.2">
            <assemblies>
@@ -25,6 +28,6 @@ To the <compilation> element so it looks something like this
         </compilation>
         <httpRuntime targetFramework="4.5.2"/>
       </system.web>
-
+```
 
 
