@@ -44,10 +44,10 @@ if you are querying directly. If you are using the FHIR client (from the STU3 ap
 Note the above code is from DSTU2, but you get the idea.
 
 ### GetRestDefinition
-To make it easier for your consumers of the FHIR service to understand how to query the service, you should create a [CapabilityStatement description](https://www.hl7.org/fhir/capabilitystatement.html)(Earlier know as Conformance).
+To make it easier for your consumers of the FHIR service to understand how to query the service, you should create a [CapabilityStatement description](https://www.hl7.org/fhir/capabilitystatement.html) (Earlier know as Conformance).
 
 ### GetOperationDefinition
-If you have operations, typically used when you have a custom query search, you add a [OperationDefinition](https://www.hl7.org/fhir/operationdefinition.html). The OperationDefintions is linked in the metadata of the FHIR service. The links should be valid by default and not give an error.
+If you have operations, typically used when you have a custom query search, you add a [OperationDefinition](https://www.hl7.org/fhir/operationdefinition.html). The OperationDefintions is linked in the metadata of the FHIR service. The links should be valid by default and not give an error upon request.
 
 
 ### CRUD - Create Read Update Delete
@@ -65,7 +65,7 @@ The update method is similar to the Create method, however instead of adding a n
 Here you have only one parameter and that's the identifier of your FHIR resource.
 
 #### Patch
-Unlike Update, Patch will let you update part of a resource instead of the whole resource. F.ex if you want to update a field.
+Unlike Update, Patch will let you update part of a resource instead of the whole resource. F.ex if you want to update a field in a resource or your datasource.
 
 #### Key
 The key is handled by the [ServiceHandler](https://github.com/verzada/FhirStarter.STU3/blob/master/src/FhirStarter.Bonfire.STU3/Service/ServiceHandler.cs)
