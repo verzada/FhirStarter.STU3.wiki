@@ -7,7 +7,7 @@ The [FhirController](https://github.com/verzada/FhirStarter.STU3/blob/master/src
 
 ## The [IFhirService](https://github.com/verzada/FhirStarter.STU3/blob/master/src/FhirStarter.Bonfire.STU3/Interface/IFhirService.cs) interface explained
 
-    
+```C#
     public interface IFhirService
     {
         // The name of the Resource you can query (earlier called GetAlias)
@@ -26,6 +26,7 @@ The [FhirController](https://github.com/verzada/FhirStarter.STU3/blob/master/src
 
         HttpResponseMessage Patch(IKey key, Resource resource);
     }
+```
 
 ### GetServiceResourceReference
 Is used to define the [FHIR Resource](https://www.hl7.org/fhir/resourcelist.html) exposed in the service. There can only be one FHIR resource per service (see [our example of a FHIR service](https://github.com/verzada/FhirStarter.STU3/blob/master/src/FHIRStarter.Inferno.Template/Services/ExamplePatientService.cs), but many services in the same Inferno project. 
@@ -36,10 +37,12 @@ If you have a service which represents a custom query, you can add the name of t
 
 if you are querying directly. If you are using the FHIR client (from the STU3 api), you'll have to add the name to the Query attribute when you're adding SearchParams.
 
+```C#
     var searchParams = new SearchParams();
     searchParams.Add("name", "Danser");
     searchParams.Query = "<nameOfCustomService>";
     var result = client.Search(searchParams);
+```
 
 Note the above code is from DSTU2, but you get the idea.
 
