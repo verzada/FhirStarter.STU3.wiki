@@ -2,10 +2,12 @@
 
 In the web.config you might have something like this 
 
+```XML
       <system.web>
         <compilation debug="true" targetFramework="4.5.2"/>
         <httpRuntime targetFramework="4.5.2"/>
       </system.web>
+```
 
 You have to add 
 
