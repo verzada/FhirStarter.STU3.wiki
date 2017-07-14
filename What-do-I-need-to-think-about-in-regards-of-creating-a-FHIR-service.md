@@ -18,3 +18,5 @@ If you have data available, which is up to date, correct and anonymous, then you
 We try to avoid making breaking changes in the code for each iteration of the (D)STUs, some time next year we'll have STU4 (the name might change). Meaning, nothing huge will happen in STU3, mainly bugfixes and more focus on making the framework more streamlined. However, things that worked in STU3, might not work in STU4.
 
 We use the FhirStarter.Inferno and FhirStarter.Inferno.Template as a testing ground to make sure our changes does not break existing projects using FhirStarter. If the FhirStarter.Inferno does not work, then we can't publish new nuget packages. If the nuget packages are released and they don't work in the FhirStarter.Inferno.Template project, most likely there's some configuration missing. 
+
+We strive to have the template project as correct and complete as possible to any given time. So if an update causes you problem, you should have a look at the template project to see if you are missing any settings.
