@@ -31,7 +31,9 @@ The [FhirController](https://github.com/verzada/FhirStarter.STU3/blob/master/src
 Is used to define the [FHIR Resource](https://www.hl7.org/fhir/resourcelist.html) exposed in the service. There can only be one FHIR resource per service (see [our example of a FHIR service](https://github.com/verzada/FhirStarter.STU3/blob/master/src/FHIRStarter.Inferno.Template/Services/ExamplePatientService.cs), but many services in the same Inferno project. 
 
 If you have a service which represents a custom query, you can add the name of the custom query service instead of a service. In order to query the service, you'll need to use the path 
-     /fhir?_query=<customQueryService>&param1=..&param2=... 
+
+      /fhir?_query=<customQueryService>&param1=..&param2=... 
+
 if you are querying directly. If you are using the FHIR client (from the STU3 api), you'll have to add the name to the Query attribute when you're adding SearchParams.
 
     var searchParams = new SearchParams();
