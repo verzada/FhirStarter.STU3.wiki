@@ -25,6 +25,8 @@ The [FhirController](https://github.com/verzada/FhirStarter.STU3/blob/master/src
         HttpResponseMessage Delete(IKey key);
 
         HttpResponseMessage Patch(IKey key, Resource resource);
+
+        ICollection<string> GetStructureDefinitionNames();
     }
 ```
 
@@ -72,3 +74,8 @@ Unlike Update, Patch will let you update part of a resource instead of the whole
 
 #### Key
 The key is handled by the [ServiceHandler](https://github.com/verzada/FhirStarter.STU3/blob/master/src/FhirStarter.Bonfire.STU3/Service/ServiceHandler.cs)
+
+### GetStructureDefinitionNames
+You can add your custom StructureDefinition(s) to the service, by first adding the names of the StructureDefinitions (see the [ExamplePatientService](https://github.com/verzada/FhirStarter.STU3/blob/master/src/FHIRStarter.Inferno.Template/Services/ExamplePatientService.cs) for a quick howto). 
+
+Additionally you need to implement [IFhirStructureDefinitionService](https://github.com/verzada/FhirStarter.STU3/blob/master/src/FhirStarter.Bonfire.STU3/Interface/IFhirStructureDefinitionService.cs) so the [FhirController](https://github.com/verzada/FhirStarter.STU3/blob/master/src/FhirStarter.Flare.STU3/Controllers/FhirController.cs) can retrieve the source of the StructureDefinition. You can choose where to get the definition from, but you have to return the result as an ICollection<StructureDefinition>.
