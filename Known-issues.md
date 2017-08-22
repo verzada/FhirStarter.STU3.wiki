@@ -30,4 +30,6 @@ To the <compilation> element so it looks something like this
       </system.web>
 ```
 
+# Server error
 
+Check if you have an App_Start folder in your project. This has to be removed in order to remove the error
