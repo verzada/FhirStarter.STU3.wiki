@@ -29,7 +29,7 @@ Normally its the resource name used in the service which is returned.
 The url to see a specific StructureDefinition is to use the url 
 
 ```
-    http://<servicename>/fhir/StructureDefinition/<Resource name>. 
+    http://<servicename>/fhir/StructureDefinition/<Resource name> 
 ```
 
 
