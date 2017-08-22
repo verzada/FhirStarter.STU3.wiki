@@ -26,7 +26,10 @@ In each implementation of a resource service, a list of names of profiles can be
 Normally its the resource name used in the service which is returned.
 
 # How to access StructureDefinitions
-The url to see a specific StructureDefinition is to use the url http://<servicename>/fhir/StructureDefinition/<Resource name>. 
+The url to see a specific StructureDefinition is to use the url 
 
+```
+    http://<servicename>/fhir/StructureDefinition/<Resource name>. 
+```
 
 
