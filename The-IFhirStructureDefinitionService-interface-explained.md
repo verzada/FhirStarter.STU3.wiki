@@ -16,7 +16,7 @@ For an example how the interface is used, look at [FhirStructureDefinitionServic
 Gets a list of available of available definitions from a source
 
 ## GetValidator
-Retrieves a custom validator 
+Retrieves a custom validator which can be activated in [NinjectWebCommon.cs](https://github.com/verzada/FhirStarter.STU3/blob/master/src/FhirStarter.Flare.STU3/App_Start/NinjectWebCommon.cs)
 
 # GetStructureDefinitionNames
 In each implementation of a resource service, a list of names of profiles can be retrieved by using the GetStructureDefinitionNames method
