@@ -1,0 +1,24 @@
+For the latest settings, check out the web.config for FHIRStarter.Inferno.Template (https://github.com/verzada/FhirStarter.STU3/blob/master/src/FHIRStarter.Inferno.Template/Web.config)
+
+```XML      
+        <appSettings>
+           <add key="FhirPublisher" value=""/>
+           <add key="FhirDescription" value=""/>
+           <add key="MockupEnabled" value=""/>
+           <add key="FhirServiceAssemblies" value="FHIRStarter.Inferno.Template"/>
+        </appSettings>
+```
+
+## Settings explained 
+
+### FhirPublisher (optional)
+Used in the metadata description. If the setting is not set, a warning will be written in the metadata. 
+
+### FhirDescription (optional)
+Used in the metadata description. If not the setting is not set or available, a warning will be written in the metadata.
+
+### MockupEnabled (optional)
+A setting available to turn off and on mockups via ConfigurationManager.AppSettings.
+
+### FhirServiceAssemblies (mandatory)
+To enable your FHIR services, you have to add the name of your dll. Otherwise, your service won't start.
