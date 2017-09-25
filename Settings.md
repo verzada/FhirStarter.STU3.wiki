@@ -19,6 +19,7 @@ Used in the metadata description. If not the setting is not set or available, a 
 
 ### MockupEnabled (optional)
 A setting available to turn off and on mockups via ConfigurationManager.AppSettings.
+Value can be **true** or **false**.
 
 ### FhirServiceAssemblies (mandatory)
 To enable your FHIR services, you have to add the name of your dll. Otherwise, your service won't start.
