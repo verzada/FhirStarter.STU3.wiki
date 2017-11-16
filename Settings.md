@@ -12,10 +12,10 @@ For the latest settings, check out the web.config for FHIRStarter.Inferno.Templa
 ## Settings explained 
 
 ### FhirPublisher (optional)
-Used in the metadata description. If the setting is not set, a warning will be written in the metadata. 
+Used in the metadata description. If the setting is not set, a warning will be written in the metadata header.
 
 ### FhirDescription (optional)
-Used in the metadata description. If not the setting is not set or available, a warning will be written in the metadata.
+Used in the metadata description. If not the setting is not set or available, a warning will be written in the metadata header.
 
 ### MockupEnabled (optional)
 A setting available to turn off and on mockups via ConfigurationManager.AppSettings.
