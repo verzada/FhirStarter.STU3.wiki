@@ -1,4 +1,4 @@
-For the latest settings, check out the web.config for FHIRStarter.Inferno.Template (https://github.com/verzada/FhirStarter.STU3/blob/master/src/FHIRStarter.Inferno.Template/Web.config)
+For the latest settings, check out the [web.config](https://github.com/verzada/FhirStarter.STU3/blob/master/src/FHIRStarter.Inferno.Template/Web.config) for FHIRStarter.Inferno.Template 
 
 ```XML      
         <appSettings>
