@@ -11,3 +11,7 @@ The FhirStarter intends on solving the matter of integrating several datasources
 * You have Visual Studio 2015++
 * You know Web API 
 * You know how to map FHIR resources (check [STU3](https://www.hl7.org/fhir/STU3/)) through [Forge](https://simplifier.net/Forge)
+
+## Getting Started
+
+We've created a guide which helps you along the way to create a FHIR server. Take a look at 
