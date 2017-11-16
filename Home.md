@@ -14,4 +14,4 @@ The FhirStarter intends on solving the matter of integrating several datasources
 
 ## Getting Started
 
-We've created a guide which helps you along the way to create a FHIR server. Take a look at 
+We've created a guide which helps you along the way to create a FHIR server. Take a look at [Getting started](https://github.com/verzada/FhirStarter.STU3/wiki/Getting-started) to begin implementing FHIR.
