@@ -5,6 +5,7 @@ For the latest settings, check out the [web.config](https://github.com/verzada/F
            <add key="FhirPublisher" value=""/>
            <add key="FhirDescription" value=""/>
            <add key="MockupEnabled" value=""/>
+           <add key="OverrideValidationIsAllowed" value="true"/>
            <add key="FhirServiceAssemblies" value="FHIRStarter.Inferno.Template"/>
         </appSettings>
 ```
@@ -20,6 +21,13 @@ Used in the metadata description. If not the setting is not set or available, a 
 ### MockupEnabled (optional)
 A setting available to turn off and on mockups via ConfigurationManager.AppSettings.
 Value can be **true** or **false**.
+
+### OverrideValidationIsAllowed (optional)
+A setting available to turn off the validation, especially usefull during a testing phase when the data might be incomplete and will not let the consumer see what's wrong.
+
+In the web.config the value can be either **true** or **false**.
+
+In the web browser the url must contain &validation=off or ?validation=off to turn off the validation
 
 ### FhirServiceAssemblies (mandatory)
 To enable your FHIR services, you have to add the name of your dll. Otherwise, your service won't start.
