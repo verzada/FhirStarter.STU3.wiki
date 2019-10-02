@@ -7,6 +7,7 @@ For the latest settings, check out the [web.config](https://github.com/verzada/F
            <add key="MockupEnabled" value=""/>
            <add key="OverrideValidationIsAllowed" value="true"/>
            <add key="FhirServiceAssemblies" value="FHIRStarter.Inferno.Template"/>
+           <add key="ShowStacktraceInOperationOutcome" value="false"/>
            <add key="AddResourceResultToIssue" value="true"/>
         </appSettings>
 ```
@@ -32,6 +33,9 @@ In the web browser the url must contain &validation=off or ?validation=off to tu
 
 ### FhirServiceAssemblies (mandatory)
 To enable your FHIR services, you have to add the name of your dll. Otherwise, your service won't start.
+
+### ShowStacktraceInOperationOutcome (optional)
+Adds the StackTrace in the OperationOutcome response. 
 
 ### AddResourceResultToIssue (optional)
 If validation fails, by setting this option to true, the response that fails will be returned. Note that the whole Bundle with all of the Resources are returned.
